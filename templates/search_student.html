@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Student</title>
+</head>
+<body>
+    <h2>Search Student Report Card</h2>
+    
+    <form method="POST">
+        <label>Enter Student Roll Number:</label><br>
+        <input type="text" name="roll" required>
+        <button type="submit">Search</button>
+    </form>
+    
+    <br><br>
+
+    {% if searched %}
+        {% if student %}
+            <h3>Search Result:</h3>
+            <table border="1" cellpadding="10">
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Math</th>
+                    <th>Science</th>
+                    <th>English</th>
+                    <th>Total</th>
+                    <th>Average</th>
+                    <th>Grade</th>
+                </tr>
+                <tr>
+                    <td>{{ student[0] }}</td>
+                    <td>{{ student[1] }}</td>
+                    <td>{{ student[2] }}</td>
+                    <td>{{ student[3] }}</td>
+                    <td>{{ student[4] }}</td>
+                    <td>{{ student[5] }}</td>
+                    <td>{{ student[6] }}%</td>
+                    <td><strong>{{ student[7] }}</strong></td>
+                </tr>
+            </table>
+        {% else %}
+            <p style="color: red;"><strong>No student found with that roll number.</strong></p>
+        {% endif %}
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('add_student_page') }}">Back to Home</a>
+</body>
+</html>
